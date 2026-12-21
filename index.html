@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fil to Fil — Broderie personnalisée</title>
+  <meta
+    name="description"
+    content="Broderie personnalisée fait main : cadeaux de naissance, prénoms, motifs et broderie de logos sur vos supports (pro & particuliers). Commandes en DM sur @filtofil.broderie."
+  />
+  <meta property="og:title" content="Fil to Fil — Broderie personnalisée" />
+  <meta
+    property="og:description"
+    content="Chaque point compte. Cadeaux de naissance et personnalisation textile pour pro & particuliers."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#183450" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23f6f1e7' stroke='%23bf4124' stroke-width='3'/%3E%3Cline x1='24' y1='44' x2='36' y2='18' stroke='%23183450' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M35 21 C46 18, 48 34, 38 40 C30 45, 22 40, 26 32' fill='none' stroke='%23bf4124' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --cream: #f6f1e7;
+      --ivory: #fcf9f3;
+      --navy: #183450;
+      --navy-deep: #12273d;
+      --slate: #2f5373;
+      --terracotta: #bf4124;
+      --terracotta-dark: #a0341c;
+      --ink: #172738;
+      --muted: #5c6670;
+      --line: rgba(24, 52, 80, 0.16);
+      --stitch-red: rgba(191, 65, 36, 0.45);
+      --stitch-light: rgba(246, 241, 231, 0.45);
+      --radius: 12px;
+      --shadow: 0 12px 32px rgba(24, 52, 80, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(191, 65, 36, 0.05), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(24, 52, 80, 0.06), transparent 45%);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 32px, 860px);
+      margin-inline: auto;
+    }
+
+    /* Barre du haut */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 241, 231, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px dashed var(--stitch-red);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mini svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a.nav-text {
+      color: var(--navy);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a.nav-text:hover {
+      color: var(--terracotta);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(191, 65, 36, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--navy);
+      color: var(--cream);
+    }
+
+    .btn-secondary:hover {
+      background: var(--navy-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: rgba(24, 52, 80, 0.06);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.85rem;
+    }
+
+    /* Carte principale type étiquette couture */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-card {
+      background: var(--ivory);
+      border: 1.5px solid rgba(191, 65, 36, 0.26);
+      border-radius: 18px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-stitch {
+      border: 1px dashed var(--stitch-red);
+      border-radius: 12px;
+      padding: 38px 22px 34px;
+      text-align: center;
+    }
+
+    .logo-emblem {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 4.1rem);
+      font-weight: 600;
+      line-height: 0.98;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-eyebrow {
+      margin: 10px 0 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-tagline {
+      margin: 0 0 22px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--terracotta);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.45rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Onglets Tarifs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(24, 52, 80, 0.06);
+      padding: 6px;
+      border-radius: 999px;
+      max-width: 460px;
+      margin: 0 auto 22px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--navy);
+      color: var(--cream);
+      box-shadow: 0 4px 12px rgba(24, 52, 80, 0.18);
+    }
+
+    .tarif-panel {
+      background: var(--ivory);
+      border: 1.5px solid rgba(191, 65, 36, 0.22);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.24s ease;
+    }
+
+    .tarif-panel[hidden] {
+      display: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .panel-hint {
+      text-align: center;
+      margin: 0 0 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Grille Naissance */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .price-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .price-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(24, 52, 80, 0.12);
+    }
+
+    .price-item.is-navy {
+      background: var(--navy);
+      color: var(--cream);
+      border: 1px solid var(--navy);
+    }
+
+    .price-item.is-light {
+      background: #fffdf9;
+      color: var(--navy);
+      border: 1px dashed rgba(24, 52, 80, 0.45);
+    }
+
+    .price-item.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .item-name {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .item-note {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 0.94rem;
+      margin-top: 2px;
+      opacity: 0.85;
+    }
+
+    .item-price {
+      flex-shrink: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .price-item.is-light .item-price {
+      color: var(--terracotta);
+    }
+
+    /* Bandeau Personnalisation */
+    .perso-band {
+      margin-top: 16px;
+      background: var(--terracotta);
+      color: #fff;
+      border-radius: 10px;
+      padding: 16px 14px;
+    }
+
+    .perso-title {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      opacity: 0.94;
+    }
+
+    .perso-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      text-align: center;
+    }
+
+    .perso-col {
+      padding: 4px 8px;
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .perso-col:last-child {
+      border-right: none;
+    }
+
+    .perso-label {
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .perso-sub {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .perso-value {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+
+    /* Grille Votre support */
+    .support-banner {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .support-kicker {
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 0 0 2px;
+    }
+
+    .support-lead {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .support-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .support-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .support-row:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(24, 52, 80, 0.16);
+    }
+
+    .support-row.is-sm {
+      background: var(--navy);
+    }
+
+    .support-row.is-md {
+      background: var(--slate);
+    }
+
+    .support-row.is-lg {
+      background: var(--terracotta);
+    }
+
+    .support-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .size-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.72);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .support-title {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .support-sub {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .support-price {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .support-price small {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      opacity: 0.9;
+      line-height: 1;
+    }
+
+    .support-price strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .support-notes {
+      margin: 16px 0 0;
+      padding: 14px 16px 14px 30px;
+      background: var(--cream);
+      border: 1px dashed rgba(24, 52, 80, 0.45);
+      border-radius: 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.02rem;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .support-notes li + li {
+      margin-top: 4px;
+    }
+
+    /* Étapes */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step-card {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--cream);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-card h3 {
+      margin: 0 0 4px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Générateur de message DM */
+    .order-card {
+      background: var(--ivory);
+      border: 1.5px solid rgba(24, 52, 80, 0.16);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .field select,
+    .field input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 52, 80, 0.28);
+      background: #fff;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    .field select:focus,
+    .field input[type="text"]:focus {
+      outline: 2px solid rgba(191, 65, 36, 0.35);
+      border-color: var(--terracotta);
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .check-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 52, 80, 0.24);
+      background: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-chip input {
+      accent-color: var(--terracotta);
+      margin: 0;
+    }
+
+    .check-chip.is-disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .preview-box {
+      background: var(--cream);
+      border: 1px dashed var(--stitch-red);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+    }
+
+    .preview-text {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.88rem;
+      color: var(--navy);
+      line-height: 1.5;
+      min-height: 112px;
+    }
+
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .order-actions .btn {
+      flex: 1 1 160px;
+    }
+
+    .copy-feedback {
+      margin: 8px 0 0;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #216e4e;
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 26px;
+      padding: 28px 0 36px;
+      text-align: center;
+      border-top: 1px dashed var(--stitch-red);
+    }
+
+    .footer-sign {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .footer-meta {
+      margin: 4px 0 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--terracotta);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .order-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .price-item.is-navy,
+      .price-item.is-light {
+        background: #fffdf9;
+        color: var(--navy);
+        border: 1px dashed rgba(24, 52, 80, 0.42);
+      }
+
+      .price-item.is-navy .item-price,
+      .price-item.is-light .item-price {
+        color: var(--terracotta);
+      }
+
+      .price-item:nth-child(odd) {
+        background: var(--navy);
+        color: var(--cream);
+        border: 1px solid var(--navy);
+      }
+
+      .price-item:nth-child(odd) .item-price {
+        color: var(--cream);
+      }
+
+      .perso-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .perso-col {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 10px 6px;
+      }
+
+      .perso-col:last-child {
+        border-bottom: none;
+      }
+
+      .support-row {
+        padding: 14px;
+      }
+
+      .size-badge {
+        width: 52px;
+        height: 52px;
+        font-size: 0.88rem;
+      }
+
+      .support-title {
+        font-size: 1.25rem;
+      }
+
+      .nav-links a.nav-text {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mini" aria-label="Fil to Fil accueil">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="35" fill="#f6f1e7" stroke="#bf4124" stroke-width="2.2" />
+          <line x1="30" y1="54" x2="45" y2="23" stroke="#183450" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="43.8" cy="25.8" r="1.4" fill="#f6f1e7" />
+          <path d="M44 26 C57 22, 60 44, 48 51 C38 56, 26 49, 32 39" fill="none" stroke="#a6957c" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+        <span>Fil to Fil</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#tarifs" class="nav-text">Tarifs</a>
+        <a href="#commander" class="nav-text">Commander</a>
+        <a
+          href="https://www.instagram.com/filtofil.broderie/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Instagram
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-stitch">
+            <svg class="logo-emblem" viewBox="0 0 100 100" aria-label="Emblème aiguille et fil Fil to Fil">
+              <circle cx="50" cy="50" r="45" fill="#f6f1e7" stroke="#bf4124" stroke-width="2" />
+              <line x1="37" y1="68" x2="56" y2="28" stroke="#183450" stroke-width="2.8" stroke-linecap="round" />
+              <ellipse cx="54.2" cy="31.8" rx="1.3" ry="3.2" transform="rotate(25 54.2 31.8)" fill="#f6f1e7" />
+              <path d="M55 31 C70 26, 74 54, 60 63 C48 71, 35 61, 41 49 C45 41, 56 44, 52 54" fill="none" stroke="#a6957c" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <h1>Fil to Fil</h1>
+            <p class="hero-eyebrow">Broderie personnalisée</p>
+            <p class="hero-tagline">Chaque point compte.</p>
+
+            <div class="pill-row">
+              <span class="pill">Cadeaux de naissance</span>
+              <span class="pill">Pro & particuliers</span>
+              <span class="pill">Fait main, avec soin</span>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#tarifs" class="btn btn-secondary">Voir les tarifs</a>
+              <a href="#commander" class="btn btn-outline">Préparer un DM</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tarifs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">La carte</span>
+          <h2>Tarifs</h2>
+          <p class="section-sub">Cliquez sur un article pour préparer votre message privé.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Catégories de tarifs">
+          <button
+            class="tab-btn"
+            role="tab"
+            id="tab-naissance"
+            aria-selected="true"
+            aria-controls="panel-naissance"
+            type="button"
+          >
+            Cadeaux de naissance
+          </button>
+          <button
+            class="tab-btn"
+            role="tab"
+            id="tab-support"
+            aria-selected="false"
+            aria-controls="panel-support"
+            type="button"
+          >
+            Votre support
+          </button>
+        </div>
+
+        <div class="tarif-panel" id="panel-naissance" role="tabpanel" aria-labelledby="tab-naissance">
+          <div class="price-grid" id="naissanceGrid"></div>
+
+          <div class="perso-band">
+            <p class="perso-title">Personnalisation brodée</p>
+            <div class="perso-grid">
+              <div class="perso-col">
+                <div class="perso-label">Prénom brodé</div>
+                <div class="perso-sub">à partir de</div>
+                <div class="perso-value">5 €</div>
+              </div>
+              <div class="perso-col">
+                <div class="perso-label">Motif brodé</div>
+                <div class="perso-sub">à partir de</div>
+                <div class="perso-value">5 €</div>
+              </div>
+              <div class="perso-col">
+                <div class="perso-label">Broderie hors norme</div>
+                <div class="perso-sub"> </div>
+                <div class="perso-value">sur devis</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarif-panel" id="panel-support" role="tabpanel" aria-labelledby="tab-support" hidden>
+          <div class="support-banner">
+            <p class="support-kicker">Votre support, ma broderie</p>
+            <p class="support-lead">Vous apportez, je brode.</p>
+          </div>
+
+          <div class="support-list" id="supportList"></div>
+
+          <ul class="support-notes">
+            <li>Un devis est établi pour chaque demande.</li>
+            <li>Les tarifs peuvent varier selon la complexité du motif et le nombre de couleurs.</li>
+            <li>Mise en point (numérisation) du logo : en supplément, sur devis. Facturée une seule fois, votre fichier est conservé pour vos prochaines commandes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Choisissez</h3>
+            <p>Un cadeau de naissance ou votre propre textile à broder.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Écrivez en DM</h3>
+            <p>Envoyez le prénom, le motif ou votre logo sur Instagram.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Fait avec soin</h3>
+            <p>Confirmation du devis et broderie réalisée à la main.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commander">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Commandes & devis</span>
+          <h2>Envoyer un DM rapide</h2>
+          <p class="section-sub">Préparez votre message, copiez-le puis collez-le dans la messagerie Instagram.</p>
+        </div>
+
+        <div class="order-card">
+          <div class="order-grid">
+            <div>
+              <div class="field">
+                <label for="itemSelect">Article ou format</label>
+                <select id="itemSelect"></select>
+              </div>
+
+              <div class="field" id="optionsField">
+                <label>Personnalisation</label>
+                <div class="checks">
+                  <label class="check-chip" id="prenomChip">
+                    <input type="checkbox" id="optPrenom" />
+                    <span id="prenomLabel">Prénom brodé (+5 €)</span>
+                  </label>
+                  <label class="check-chip">
+                    <input type="checkbox" id="optMotif" />
+                    <span>Motif brodé (+5 €)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field" style="margin-bottom: 0;">
+                <label for="detailsInput" id="detailsLabel">Prénom, couleur ou détails</label>
+                <input
+                  type="text"
+                  id="detailsInput"
+                  placeholder="Ex. : Léo, fil terracotta, ourson..."
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="preview-box">
+                <div class="preview-head">
+                  <span>Message prêt</span>
+                  <span>@filtofil.broderie</span>
+                </div>
+                <pre class="preview-text" id="previewText"></pre>
+              </div>
+
+              <div class="order-actions">
+                <button type="button" class="btn btn-secondary" id="copyBtn">
+                  Copier le message
+                </button>
+                <a
+                  href="https://www.instagram.com/filtofil.broderie/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  Ouvrir Instagram
+                </a>
+              </div>
+              <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="footer-sign">Fait main, avec soin.</p>
+      <p class="footer-meta">Commandes & devis en message privé</p>
+      <a
+        href="https://www.instagram.com/filtofil.broderie/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+      >
+        @filtofil.broderie
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const NAISSANCE_ITEMS = [
+      { id: "couverture", name: "Couverture", note: "maille ou gaze de coton", price: "30 €", dark: true, prenomInclus: false },
+      { id: "gigoteuse", name: "Gigoteuse", note: "", price: "39 €", dark: false, prenomInclus: false },
+      { id: "ensemble-5", name: "Ensemble 5 pièces", note: "", price: "32 €", dark: false, prenomInclus: false },
+      { id: "ensemble-maille", name: "Ensemble en maille", note: "", price: "35 €", dark: true, prenomInclus: false },
+      { id: "grenouillere", name: "Grenouillère + bonnet + moufle", note: "", price: "20 €", dark: true, prenomInclus: false },
+      { id: "sortie-bain", name: "Sortie de bain avec gant", note: "", price: "21 €", dark: false, prenomInclus: false },
+      { id: "lange", name: "Lange bébé", note: "prénom inclus", price: "14 €", dark: false, prenomInclus: true },
+      { id: "attache-tetine", name: "Attache-tétine", note: "prénom inclus", price: "13 €", dark: true, prenomInclus: true },
+      { id: "doudou", name: "Doudou", note: "", price: "15 €", dark: true, prenomInclus: false },
+      { id: "carnet-sante", name: "Protège-carnet de santé", note: "prénom inclus", price: "17 €", dark: false, prenomInclus: true },
+      { id: "trousse", name: "Trousse", note: "", price: "15 €", dark: false, prenomInclus: false },
+      { id: "sac-a-dos", name: "Sac à dos", note: "", price: "30 €", dark: true, prenomInclus: false },
+      { id: "nid-ange", name: "Nid d'ange double polaire", note: "", price: "40 €", dark: true, full: true, prenomInclus: false }
+    ];
+
+    const SUPPORT_ITEMS = [
+      { id: "logo-10", badge: "10 cm", name: "Logo jusqu'à 10 cm", note: "petit format", prefix: "à partir de", price: "8 €", cls: "is-sm" },
+      { id: "logo-20", badge: "20 cm", name: "Logo de 10 à 20 cm", note: "format moyen", prefix: "à partir de", price: "15 €", cls: "is-md" },
+      { id: "logo-plus", badge: "20 cm +", name: "Logo de plus de 20 cm", note: "grand format", prefix: "", price: "sur devis", cls: "is-lg" }
+    ];
+
+    const naissanceGrid = document.getElementById("naissanceGrid");
+    const supportList = document.getElementById("supportList");
+    const itemSelect = document.getElementById("itemSelect");
+    const optionsField = document.getElementById("optionsField");
+    const prenomChip = document.getElementById("prenomChip");
+    const prenomLabel = document.getElementById("prenomLabel");
+    const optPrenom = document.getElementById("optPrenom");
+    const optMotif = document.getElementById("optMotif");
+    const detailsLabel = document.getElementById("detailsLabel");
+    const detailsInput = document.getElementById("detailsInput");
+    const previewText = document.getElementById("previewText");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+
+    // Remplissage cartes Naissance
+    NAISSANCE_ITEMS.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `price-item ${item.dark ? "is-navy" : "is-light"} ${item.full ? "is-full" : ""}`;
+      btn.dataset.selectId = item.id;
+
+      const left = document.createElement("span");
+      const title = document.createElement("span");
+      title.className = "item-name";
+      title.textContent = item.name;
+      left.appendChild(title);
+
+      if (item.note) {
+        const sub = document.createElement("span");
+        sub.className = "item-note";
+        sub.textContent = item.note;
+        left.appendChild(sub);
+      }
+
+      const price = document.createElement("span");
+      price.className = "item-price";
+      price.textContent = item.price;
+
+      btn.append(left, price);
+      btn.addEventListener("click", () => selectAndScroll(item.id));
+      naissanceGrid.appendChild(btn);
+    });
+
+    // Remplissage cartes Votre support
+    SUPPORT_ITEMS.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `support-row ${item.cls}`;
+      btn.dataset.selectId = item.id;
+
+      const left = document.createElement("span");
+      left.className = "support-left";
+
+      const badge = document.createElement("span");
+      badge.className = "size-badge";
+      badge.textContent = item.badge;
+
+      const textWrap = document.createElement("span");
+      const title = document.createElement("span");
+      title.className = "support-title";
+      title.textContent = item.name;
+      const sub = document.createElement("span");
+      sub.className = "support-sub";
+      sub.textContent = item.note;
+      textWrap.append(title, sub);
+      left.append(badge, textWrap);
+
+      const right = document.createElement("span");
+      right.className = "support-price";
+      if (item.prefix) {
+        const pref = document.createElement("small");
+        pref.textContent = item.prefix;
+        right.appendChild(pref);
+      }
+      const val = document.createElement("strong");
+      val.textContent = item.price;
+      right.appendChild(val);
+
+      btn.append(left, right);
+      btn.addEventListener("click", () => selectAndScroll(item.id));
+      supportList.appendChild(btn);
+    });
+
+    // Menu déroulant
+    const groupNaissance = document.createElement("optgroup");
+    groupNaissance.label = "Cadeaux de naissance";
+    NAISSANCE_ITEMS.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = `${item.name} — ${item.price}`;
+      groupNaissance.appendChild(opt);
+    });
+    const optHorsNorme = document.createElement("option");
+    optHorsNorme.value = "hors-norme";
+    optHorsNorme.textContent = "Broderie hors norme — sur devis";
+    groupNaissance.appendChild(optHorsNorme);
+
+    const groupSupport = document.createElement("optgroup");
+    groupSupport.label = "Votre support (logo / textile)";
+    SUPPORT_ITEMS.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      const pText = item.prefix ? `${item.prefix} ${item.price}` : item.price;
+      opt.textContent = `${item.name} — ${pText}`;
+      groupSupport.appendChild(opt);
+    });
+
+    itemSelect.append(groupNaissance, groupSupport);
+
+    // Onglets
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    tabBtns.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabBtns.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !active;
+        });
+      });
+    });
+
+    function selectAndScroll(id) {
+      itemSelect.value = id;
+      updateMessage();
+      document.getElementById("commander").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateMessage() {
+      const val = itemSelect.value;
+      const naissance = NAISSANCE_ITEMS.find((i) => i.id === val);
+      const support = SUPPORT_ITEMS.find((i) => i.id === val);
+      const details = detailsInput.value.trim();
+      copyFeedback.textContent = "";
+
+      if (support) {
+        optionsField.hidden = true;
+        detailsLabel.textContent = "Type de support, couleurs ou quantité";
+        detailsInput.placeholder = "Ex. : 5 t-shirts noirs, logo 2 couleurs...";
+        const pLabel = support.prefix ? `${support.prefix} ${support.price}` : support.price;
+
+        const lines = [
+          "Bonjour Fil to Fil,",
+          "",
+          "Je souhaiterais un devis pour broder sur mon support :",
+          `• Format : ${support.name} (${pLabel})`
+        ];
+        if (details) lines.push(`• Détails : ${details}`);
+        lines.push("", "Je peux vous envoyer mon logo ici. Merci d'avance !");
+        previewText.textContent = lines.join("\n");
+        return;
+      }
+
+      if (val === "hors-norme") {
+        optionsField.hidden = true;
+        detailsLabel.textContent = "Décrivez votre projet";
+        detailsInput.placeholder = "Ex. : grand motif dans le dos d'une veste...";
+        const lines = [
+          "Bonjour Fil to Fil,",
+          "",
+          "Je souhaiterais un devis pour une broderie hors norme."
+        ];
+        if (details) lines.push(`• Projet : ${details}`);
+        lines.push("", "Merci d'avance !");
+        previewText.textContent = lines.join("\n");
+        return;
+      }
+
+      optionsField.hidden = false;
+      detailsLabel.textContent = "Prénom, couleur ou détails";
+      detailsInput.placeholder = "Ex. : Léo, fil terracotta, ourson...";
+
+      if (naissance && naissance.prenomInclus) {
+        optPrenom.checked = true;
+        optPrenom.disabled = true;
+        prenomChip.classList.add("is-disabled");
+        prenomLabel.textContent = "Prénom inclus";
+      } else {
+        optPrenom.disabled = false;
+        prenomChip.classList.remove("is-disabled");
+        prenomLabel.textContent = "Prénom brodé (+5 €)";
+      }
+
+      const opts = [];
+      if (naissance && naissance.prenomInclus) {
+        opts.push("Prénom inclus");
+      } else if (optPrenom.checked) {
+        opts.push("Prénom brodé (dès 5 €)");
+      }
+      if (optMotif.checked) {
+        opts.push("Motif brodé (dès 5 €)");
+      }
+
+      const lines = [
+        "Bonjour Fil to Fil,",
+        "",
+        "Je souhaiterais commander :",
+        `• ${naissance.name} (${naissance.price})`
+      ];
+      if (opts.length) lines.push(`• Personnalisation : ${opts.join(" + ")}`);
+      if (details) lines.push(`• Détails : ${details}`);
+      lines.push("", "Est-ce possible ? Merci d'avance !");
+      previewText.textContent = lines.join("\n");
+    }
+
+    itemSelect.addEventListener("change", updateMessage);
+    optPrenom.addEventListener("change", updateMessage);
+    optMotif.addEventListener("change", updateMessage);
+    detailsInput.addEventListener("input", updateMessage);
+
+    copyBtn.addEventListener("click", async () => {
+      const text = previewText.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyFeedback.textContent = "Message copié ! Il ne reste plus qu'à le coller en DM.";
+      } catch {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        copyFeedback.textContent = "Message copié ! Il ne reste plus qu'à le coller en DM.";
+      }
+    });
+
+    updateMessage();
+  </script>
+</body>
+</html>
